@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/TaskBoard.API/TaskBoard.API.csproj" />
+  <Project Path="src/TaskBoard.Application/TaskBoard.Application.csproj" />
+  <Project Path="src/TaskBoard.DataAccess/TaskBoard.DataAccess.csproj" />
+  <Project Path="src/TaskBoard.Domain/TaskBoard.Domain.csproj" />
+</Solution>
