@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/app/features/account/account.component.ts"],
-  "sourcesContent": ["\n    .account-page {\n      max-width: 640px;\n      margin: 2rem auto;\n      padding: 0 1rem;\n    }\n    .top-bar {\n      display: flex;\n      justify-content: space-between;\n      margin-bottom: 1.25rem;\n    }\n    .card {\n      background: #ffffff;\n      padding: 1.5rem;\n      border-radius: 10px;\n      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);\n      margin-bottom: 1.25rem;\n    }\n    h2 {\n      margin: 0 0 1rem;\n      font-size: 1.15rem;\n    }\n    .profile-grid {\n      display: grid;\n      gap: 0.5rem;\n      font-size: 0.95rem;\n    }\n  "],
-  "mappings": ";AACI,CAAA;AACE,aAAA;AACA,UAAA,KAAA;AACA,WAAA,EAAA;;AAEF,CAAA;AACE,WAAA;AACA,mBAAA;AACA,iBAAA;;AAEF,CAAA;AACE,cAAA;AACA,WAAA;AACA,iBAAA;AACA,cAAA,EAAA,IAAA,KAAA,KAAA,EAAA,EAAA,EAAA,EAAA,EAAA,EAAA;AACA,iBAAA;;AAEF;AACE,UAAA,EAAA,EAAA;AACA,aAAA;;AAEF,CAAA;AACE,WAAA;AACA,OAAA;AACA,aAAA;;",
-  "names": []
-}

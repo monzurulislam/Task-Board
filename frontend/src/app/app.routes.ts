@@ -10,6 +10,6 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent, canActivate: [guestGuard] },
   { path: 'board', component: BoardComponent, canActivate: [authGuard] },
   { path: 'account', component: AccountComponent, canActivate: [authGuard] },
-  { path: '', redirectTo: 'board', pathMatch: 'full' },
-  { path: '**', redirectTo: 'board' }
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '**', redirectTo: 'login' }
 ];

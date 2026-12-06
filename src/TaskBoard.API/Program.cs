@@ -1,3 +1,4 @@
+using Microsoft.Extensions.FileProviders;
 using TaskBoard.API;
 using TaskBoard.API.Middleware;
 using TaskBoard.Application;
@@ -24,6 +25,14 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseDefaultFiles();
 app.UseStaticFiles();
+
+var uploadsPath = Path.Combine(app.Environment.ContentRootPath, "Uploads");
+Directory.CreateDirectory(uploadsPath);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads"
+});
 app.UseCors("AllowFrontend");
 app.UseRouting();
 

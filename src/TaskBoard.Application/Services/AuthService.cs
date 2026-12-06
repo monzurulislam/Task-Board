@@ -1,4 +1,4 @@
-﻿// AuthService.cs
+// AuthService.cs
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using TaskBoard.Application.Exceptions;
@@ -66,6 +66,7 @@ public class AuthService : IAuthService
             UserName = user.UserName ?? string.Empty,
             Email = user.Email ?? string.Empty,
             FullName = user.FullName,
+            ProfileImageUrl = user.ProfileImageUrl,
             ExpiresAt = expiresAt
         };
     }
@@ -86,5 +87,25 @@ public class AuthService : IAuthService
             var errors = string.Join("; ", result.Errors.Select(e => e.Description));
             throw new BadRequestException(errors);
         }
+    }
+
+    public async Task<string> UpdateProfileImageAsync(string imageUrl)
+    {
+        var userId = _currentUserService.GetUserId()
+            ?? throw new UnauthorizedException("User is not authenticated.");
+
+        var user = await _userManager.FindByIdAsync(userId)
+            ?? throw new NotFoundException("User not found.");
+
+        user.ProfileImageUrl = imageUrl;
+        var result = await _userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            var errors = string.Join("; ", result.Errors.Select(e => e.Description));
+            throw new BadRequestException(errors);
+        }
+
+        return imageUrl;
     }
 }

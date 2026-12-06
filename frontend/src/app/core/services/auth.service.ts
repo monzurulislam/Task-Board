@@ -21,12 +21,12 @@ export class AuthService {
   currentUser = signal<LoginResponse | null>(this.loadStoredUser());
 
   private loadStoredUser(): LoginResponse | null {
-    const raw = localStorage.getItem(USER_KEY);
+    const raw = sessionStorage.getItem(USER_KEY);
     return raw ? JSON.parse(raw) : null;
   }
 
   getToken(): string | null {
-    return localStorage.getItem(TOKEN_KEY);
+    return sessionStorage.getItem(TOKEN_KEY);
   }
 
   isLoggedIn(): boolean {
@@ -41,8 +41,8 @@ export class AuthService {
     return this.http.post<ApiResponse<LoginResponse>>('/api/auth/login', payload).pipe(
       tap((res) => {
         if (res.succeeded && res.data) {
-          localStorage.setItem(TOKEN_KEY, res.data.token);
-          localStorage.setItem(USER_KEY, JSON.stringify(res.data));
+          sessionStorage.setItem(TOKEN_KEY, res.data.token);
+          sessionStorage.setItem(USER_KEY, JSON.stringify(res.data));
           this.currentUser.set(res.data);
         }
       })
@@ -53,9 +53,27 @@ export class AuthService {
     return this.http.put<ApiResponse<string>>('/api/auth/change-password', payload);
   }
 
+  uploadPhoto(file: File): Observable<ApiResponse<string>> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post<ApiResponse<string>>('/api/auth/upload-photo', formData).pipe(
+      tap((res) => {
+        if (res.succeeded && res.data) {
+          const user = this.currentUser();
+          if (user) {
+            const updated = { ...user, profileImageUrl: res.data };
+            sessionStorage.setItem(USER_KEY, JSON.stringify(updated));
+            this.currentUser.set(updated);
+          }
+        }
+      })
+    );
+  }
+
   logout(): void {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(USER_KEY);
     this.currentUser.set(null);
     this.router.navigate(['/login']);
   }

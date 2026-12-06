@@ -15,6 +15,7 @@ export interface LoginResponse {
   userName: string;
   email: string;
   fullName?: string;
+  profileImageUrl?: string;
   expiresAt: string;
 }
 
