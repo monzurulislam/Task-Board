@@ -95,15 +95,21 @@ Swashbuckle.AspNetCore (v8.x for .NET 9)
 
 1. Connection String (appsettings.Development.json):
 
-json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=AppNameDb;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=TaskBoardDb;Trusted_Connection=True;TrustServerCertificate=True;"
   },
   "JwtConfiguration": {
-    "SecretKey": "ReplaceWithYourLongRandomSecretKeyAtLeast32Chars!",
+    "SecretKey": "TaskBoardSuperSecretKeyForJwtAuth2026!",
     "ExpiryDays": 7
-  }
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
 }
 
 2. Create & Apply Migration (Package Manager Console):
